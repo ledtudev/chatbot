@@ -1,0 +1,22 @@
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: web/Dockerfile
+
+  proxy:
+    build:
+      context: ./proxy
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - "${PROXY_PORT:-8010}:8010"
+    environment:
+      DIFY_API_URL: ${DIFY_API_URL:-http://api:5001}
+      DIFY_OCR_TOKEN: ${DIFY_OCR_TOKEN:-app-7jKaWVGDtSF4ogT6tIKOBovo}
+      DIFY_EMBEDDING_TOKEN: ${DIFY_EMBEDDING_TOKEN:-app-B5cxQJIsBoGD5LthJgvN5Up2}
+      DIFY_DETECT_TASKS_TOKEN: ${DIFY_DETECT_TASKS_TOKEN:-app-0GRTU4KgNhFNNZwTrMioxu5u}
+    depends_on:
+      - api
+    networks:
+      - default
