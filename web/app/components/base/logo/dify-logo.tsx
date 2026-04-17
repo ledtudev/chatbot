@@ -1,22 +1,21 @@
 'use client'
 import type { FC } from 'react'
 import { cn } from '@langgenius/dify-ui/cn'
-import useTheme from '@/hooks/use-theme'
 import { basePath } from '@/utils/var'
 
 export type LogoStyle = 'default' | 'monochromeWhite'
-
-export const logoPathMap: Record<LogoStyle, string> = {
-  default: '/logo/logo.svg',
-  monochromeWhite: '/logo/logo-monochrome-white.svg',
-}
-
 export type LogoSize = 'large' | 'medium' | 'small'
 
 export const logoSizeMap: Record<LogoSize, string> = {
-  large: 'w-16 h-7',
-  medium: 'w-12 h-[22px]',
-  small: 'w-9 h-4',
+  large: 'h-8',
+  medium: 'h-6',
+  small: 'h-4',
+}
+
+const logoTextSizeMap: Record<LogoSize, string> = {
+  large: 'text-2xl',
+  medium: 'text-lg',
+  small: 'text-sm',
 }
 
 type DifyLogoProps = {
@@ -30,15 +29,25 @@ const DifyLogo: FC<DifyLogoProps> = ({
   size = 'medium',
   className,
 }) => {
-  const { theme } = useTheme()
-  const themedStyle = (theme === 'dark' && style === 'default') ? 'monochromeWhite' : style
+  const isWhite = style === 'monochromeWhite'
 
   return (
-    <img
-      src={`${basePath}${logoPathMap[themedStyle]}`}
-      className={cn('block object-contain', logoSizeMap[size], className)}
-      alt="Dify logo"
-    />
+    <div className={cn('flex items-center gap-1.5', className)}>
+      <img
+        src={`${basePath}/logo.png`}
+        className={cn('block object-contain w-auto', logoSizeMap[size])}
+        alt="MDO logo"
+      />
+      <span
+        className={cn(
+          'font-bold tracking-wide select-none',
+          logoTextSizeMap[size],
+          isWhite ? 'text-white' : 'text-[#1a1f36]',
+        )}
+      >
+        MDO
+      </span>
+    </div>
   )
 }
 
