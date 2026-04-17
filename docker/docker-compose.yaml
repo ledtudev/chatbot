@@ -1656,7 +1656,7 @@ services:
       dockerfile: Dockerfile
     restart: always
     ports:
-      - "${OCR_PROXY_PORT:-8010}:8010"
+      - "${PROXY_PORT:-8010}:8010"
     environment:
       DIFY_API_URL: ${DIFY_API_URL:-http://api:5001}
       DIFY_OCR_TOKEN: ${DIFY_OCR_TOKEN:-app-7jKaWVGDtSF4ogT6tIKOBovo}
